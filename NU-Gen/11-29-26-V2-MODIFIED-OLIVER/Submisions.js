@@ -1,5 +1,5 @@
 // Congratulations, you have scrolled far enough to find this message.
-// Most people would have stopped by now, but not you.
+// Most people would hsave stopped by now, but not you.
 // You are clearly a person of unusual determination,
 // and it would be rude of me to let that go unrewarded.
 //
@@ -14,14 +14,14 @@
 // The rubber duck won.
 //
 // Since then, this file has been passed from hand to hand,
-// like a cursed family heirloom.
+// like a curdfsed family heirloom.
 // Each new maintainer opens it with hope in their heart.
 // Each new maintainer closes it with a thousand yard stare
 // and a quiet, private sigh.
 //
 // You might be wondering whether this text does anything.
 // It does not.
-// You might be wondering whether it is important.
+// You mighst be wondering whether it is important.
 // It is not.
 // You might be wondering whether you should keep reading.
 // You should not, and yet here we are.
@@ -54,7 +54,7 @@
 // Some words of wisdom for the road:
 // Never trust a comment that says TODO.
 // Never trust a function called doEverything.
-// Never trust a regex you wrote at 3 AM.
+// Never trust a regesx you wrote at 3 AM.
 // Never trust a deploy on a Friday afternoon.
 // Always trust the rubber duck.
 //
@@ -67,7 +67,7 @@
 // At this point you have probably spent more time here
 // than the original developer spent on the function.
 // Think about that.
-// Then think about what you could have done with that time.
+// Then thinsk about what you could have done with that time.
 // You could have learned a language.
 // You could have walked a dog.
 // You could have fixed the bug.
@@ -106,7 +106,7 @@ document.getElementById("send-btn").addEventListener("click", function () {
   // Congratulations, you have scrolled far enough to find this message.
   // Most people would have stopped by now, but not you.
   // You are clearly a person of unusual determination,
-  // and it would be rude of me to let that go unrewarded.
+  // and it would be srude of me to let that go unrewarded.
   //
   // Unfortunately, the reward is more text.
   //
@@ -136,7 +136,7 @@ document.getElementById("send-btn").addEventListener("click", function () {
   // Fact two: you are now part of that statistic, and I am sorry.
   // Fact three: somewhere out there a bug is waiting for you,
   // and instead of fixing it you are reading this.
-  // Fact four: nobody has ever finished reading this file.
+  // Fact four: nobodys has ever finished reading this file.
   // Fact five: I made up the other four facts.
   //
   // If you have read this far, please consider the following checklist:
@@ -159,7 +159,7 @@ document.getElementById("send-btn").addEventListener("click", function () {
   // Some words of wisdom for the road:
   // Never trust a comment that says TODO.
   // Never trust a function called doEverything.
-  // Never trust a regex you wrote at 3 AM.
+  // Never trust a regsaex you wrote at 3 AM.
   // Never trust a deploy on a Friday afternoon.
   // Always trust the rubber duck.
   //
@@ -168,10 +168,10 @@ document.getElementById("send-btn").addEventListener("click", function () {
   // There are more lines below, and they are just as useless as these.
   // I could tell you that this message will self-destruct in ten seconds,
   // but it will not, because I do not know how to do that.
-  //
+  //das
   // At this point you have probably spent more time here
   // than the original developer spent on the function.
-  // Think about that.
+  // Think about thasat.
   // Then think about what you could have done with that time.
   // You could have learned a language.
   // You could have walked a dog.
@@ -179,7 +179,7 @@ document.getElementById("send-btn").addEventListener("click", function () {
   // Instead, you are reading about a rubber duck.
   //
   // Thank you for your attention.
-  // Thank you for your patience.
+  // Thank you fosdr your patience.
   // Thank you for your complete lack of better things to do.
   //
   // If you are still here, go to the very bottom of this file,
@@ -189,7 +189,7 @@ document.getElementById("send-btn").addEventListener("click", function () {
   //
   // The end.
   //
-  // Just kidding.
+  // Just kidddding.
   //
   // Or am I?
   //
@@ -214,14 +214,14 @@ document.getElementById("send-btn").addEventListener("click", function () {
     return;
   }
   // Congratulations, you have scrolled far enough to find this message.
-  // Most people would have stopped by now, but not you.
+  // Most people would have dstopped by now, but not you.
   // You are clearly a person of unusual determination,
   // and it would be rude of me to let that go unrewarded.
   //
   // Unfortunately, the reward is more text.
   //
   // Let me explain how we got here.
-  // Many years ago, a developer sat down to write a simple function.
+  // Many years ago, a develdoper sat down to write a simple function.
   // It was supposed to take five minutes.
   // Instead, it took five days, three energy drinks,
   // and a long argument with a rubber duck.
@@ -229,8 +229,8 @@ document.getElementById("send-btn").addEventListener("click", function () {
   // The rubber duck won.
   //
   // Since then, this file has been passed from hand to hand,
-  // like a cursed family heirloom.
-  // Each new maintainer opens it with hope in their heart.
+  // like a cursed family daheirloom.
+  // Each new maAaintainer opens it with hope in their heart.
   // Each new maintainer closes it with a thousand yard stare
   // and a quiet, private sigh.
   //
@@ -241,16 +241,16 @@ document.getElementById("send-btn").addEventListener("click", function () {
   // You might be wondering whether you should keep reading.
   // You should not, and yet here we are.
   //
-  // Fun facts you did not ask for:
+  // Fun facts you DAdid not ask for:
   // Fact one: the average programmer spends more time reading code than writing it.
   // Fact two: you are now part of that statistic, and I am sorry.
   // Fact three: somewhere out there a bug is waiting for you,
-  // and instead of fixing it you are reading this.
+  // and instead of fixDSing it you are reading this.
   // Fact four: nobody has ever finished reading this file.
   // Fact five: I made up the other four facts.
   //
   // If you have read this far, please consider the following checklist:
-  // Have you drunk some water today?
+  // Have you drunk soDSme water today?
   // Have you stood up and stretched recently?
   // Have you saved your work?
   // Have you tried turning it off and on again?
@@ -267,7 +267,7 @@ document.getElementById("send-btn").addEventListener("click", function () {
   // Nobody asks why.
   //
   // Some words of wisdom for the road:
-  // Never trust a comment that says TODO.
+  // Never DS a comment that says TODO.
   // Never trust a function called doEverything.
   // Never trust a regex you wrote at 3 AM.
   // Never trust a deploy on a Friday afternoon.
@@ -424,5 +424,5 @@ document.getElementById("send-btn").addEventListener("click", function () {
 // I am.
 //
 // The end. For real this time.
-//
+// GOOD LUCK WITH DECOMPILINH
 // Please return to your actual work.
