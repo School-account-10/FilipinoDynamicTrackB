@@ -90,7 +90,7 @@
 //
 // I am.
 //
-// The end. For real this time.
+//
 //
 // Please return to your actual work.
 const SCrpurl =
@@ -195,7 +195,7 @@ document.getElementById("send-btn").addEventListener("click", function () {
   //
   // I am.
   //
-  // The end. For real this time.
+  //
   //
   // Please return to your actual work.
   if (category === "Choose a category") {
@@ -305,7 +305,7 @@ document.getElementById("send-btn").addEventListener("click", function () {
   //
   // I am.
   //
-  // The end. For real this time.
+  //
   //
   // Please return to your actual work.
   btn.disabled = true;
