@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Footprint Check | NU-Gen</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="activity.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <span class="logo"><span class="logo-mark">NU</span><span class="logo-gen">-Gen</span></span>
+    <a class="back site-link" href="../../index.html#learn"><i class="bi bi-arrow-left"></i> Back to NU-Gen</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><i class="bi bi-person-bounding-box"></i> Activity: Digital Footprint Check</p>
+    <h1>What can the internet find about you?</h1>
+    <p class="lead">Look up your own username, email, and passwords to see what is already out there, then learn how to protect yourself.</p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="callout">
+    <i class="bi bi-person-check"></i>
+    <p><b>Check only yourself.</b> Use your own username, email, and passwords. Looking up other people without their permission is not okay. NU-Gen does not save anything you type on this page.</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Choose a check">
+    <button id="showUsernameSearch" class="tab active" role="tab" aria-selected="true"><i class="bi bi-search"></i> Username Search</button>
+    <button id="showEmailCheck" class="tab" role="tab" aria-selected="false"><i class="bi bi-envelope-exclamation"></i> Email Breach Check</button>
+    <button id="showPasswordCheck" class="tab" role="tab" aria-selected="false"><i class="bi bi-key"></i> Password Breach Check</button>
+  </div>
+
+  <!-- USERNAME SEARCH -->
+  <section id="usernameSearchPage" class="panel">
+    <h2>Username Search</h2>
+    <p class="muted">Find out which websites have an account with a given username. If you use the same username everywhere, anyone can connect your accounts.</p>
+    <p class="muted small">Tip: type a username, or your full name such as <i>Maria Santos</i>, and the tool also tries common patterns like <i>mariasantos</i> and <i>maria.santos</i>.</p>
+    <div class="field-row">
+      <input id="usernameInput" class="field" placeholder="Enter your username" autocomplete="off">
+      <button id="startSearchButton" class="btn btn-gold">Search</button>
+      <button id="stopSearchButton" class="btn btn-ghost" disabled>Stop</button>
+    </div>
+    <p id="variationsTried" class="status"></p>
+    <p id="searchStatus" class="status" aria-live="polite"></p>
+    <ul id="searchResults" class="results"></ul>
+    <h3 id="manualHeading" hidden>These sites block automatic checks. Open them to look yourself:</h3>
+    <ul id="manualLinks" class="results"></ul>
+
+    <details class="helper">
+      <summary><i class="bi bi-hdd-network"></i> This search needs the NU-Gen helper. How do I start it?</summary>
+      <ol>
+        <li>Install <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> if you do not have it yet.</li>
+        <li>Windows: double-click <b>start.bat</b>. Mac or Linux: run <b>start.sh</b>.</li>
+        <li>Your browser opens <b>http://localhost:3000</b>. Run the search from that page.</li>
+      </ol>
+      <p class="muted small">The helper only runs on your own computer. It lets the page check websites that would otherwise block it.</p>
+    </details>
+  </section>
+
+  <!-- EMAIL CHECK -->
+  <section id="emailCheckPage" class="panel" hidden>
+    <h2>Email Breach Check</h2>
+    <p class="muted">See whether your email address appeared in a known data breach. Your email is sent to the XposedOrNot breach service to look it up.</p>
+    <div class="field-row">
+      <input id="emailInput" class="field" type="email" placeholder="Enter your email address" autocomplete="off">
+      <button id="checkEmailButton" class="btn btn-gold">Check Email</button>
+    </div>
+    <p id="emailStatus" class="status" aria-live="polite"></p>
+    <ul id="emailResults" class="results chips"></ul>
+  </section>
+
+  <!-- PASSWORD CHECK -->
+  <section id="passwordCheckPage" class="panel" hidden>
+    <h2>Password Breach Check</h2>
+    <p class="muted">Your password never leaves this page. Only the first five characters of its fingerprint (a one-way scramble) are sent to Have I Been Pwned, so nobody can see the password itself.</p>
+    <div class="field-row">
+      <input id="passwordInput" class="field" type="password" placeholder="Enter a password" autocomplete="off">
+      <button id="checkPasswordButton" class="btn btn-gold">Check Password</button>
+    </div>
+    <p id="passwordStatus" class="status" aria-live="polite"></p>
+    <p class="muted small"><i class="bi bi-info-circle"></i> If a password you use shows up here, change it everywhere you have used it.</p>
+  </section>
+
+  <!-- NEXT STEPS -->
+  <section class="next">
+    <h2>Found something? Here is what to do</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>Change the password</b> on that account, and on any other account that uses the same one.</div></li>
+      <li><span class="n">2</span><div><b>Use a different password for every account.</b> A password manager can remember them for you.</div></li>
+      <li><span class="n">3</span><div><b>Turn on two-step verification</b>, starting with your email.</div></li>
+      <li><span class="n">4</span><div><b>Close accounts you no longer use</b>, and review old public posts and photos.</div></li>
+      <li><span class="n">5</span><div><b>Be alert for scams.</b> Breached details are often used for phishing. Report scams to the national hotline <b>1326</b>.</div></li>
+    </ol>
+    <div class="links">
+      <a class="btn btn-ghost site-link" href="../../Lessons/digital-footprint.html">Read: Digital Footprint</a>
+      <a class="btn btn-ghost site-link" href="../../Lessons/online-safety.html">Read: Online Safety</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>NU-Gen is a student-developed prototype under the Responsible Digital Nationalian project track. It is not an official National University platform or service.</p>
+  </div>
+</footer>
+
+<script src="page.js"></script>
+<script src="username-search.js"></script>
+<script src="breach-check.js"></script>
+</body>
+</html>

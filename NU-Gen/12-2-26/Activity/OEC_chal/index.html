@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Etiquette Challenge</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --blue: #0084ff;
+        --fb: #1877f2;
+        --bg: #e4e8f1;
+        --ink: #1c1e21;
+        --muted: #65676b;
+        --line: #e4e6eb;
+        --good: #1a9b57;
+        --ok: #c98400;
+        --bad: #d93a3a;
+      }
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        color: var(--ink);
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      .phone {
+        width: min(430px, 100vw);
+        height: min(840px, 100dvh);
+        background: #fff;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      @media (min-width: 500px) {
+        .phone {
+          border-radius: 32px;
+          box-shadow: 0 20px 60px rgba(20, 30, 60, 0.25);
+        }
+      }
+      .screen {
+        display: none;
+        flex: 1;
+        min-height: 0;
+        flex-direction: column;
+      }
+      .screen.active {
+        display: flex;
+      }
+
+      #screen-start {
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 32px;
+        gap: 16px;
+        background: linear-gradient(160deg, #0084ff, #7b5cff);
+      }
+      #screen-start h1 {
+        color: #fff;
+        font-size: 30px;
+        line-height: 1.15;
+      }
+      #screen-start p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 16px;
+        max-width: 300px;
+      }
+      .logo {
+        font-size: 64px;
+      }
+      .field {
+        width: 100%;
+        max-width: 300px;
+        padding: 13px 16px;
+        border-radius: 14px;
+        border: none;
+        font: inherit;
+        font-size: 16px;
+        text-align: center;
+      }
+      .primary {
+        background: #fff;
+        color: #0a58d6;
+        border: none;
+        border-radius: 14px;
+        padding: 13px 28px;
+        font-weight: 700;
+        font-size: 16px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      }
+      .primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .error {
+        color: #ffe1e1;
+        font-size: 13px;
+        max-width: 300px;
+      }
+
+      .chat-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px 10px;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+      }
+      .chat-top .who {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+      }
+      .chat-top .who b {
+        font-size: 16px;
+      }
+      .chat-top .who small {
+        color: var(--good);
+        font-size: 12px;
+      }
+      .back {
+        color: var(--blue);
+        font-size: 22px;
+      }
+      .progress {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 3px;
+        background: transparent;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0;
+        background: var(--blue);
+        transition: width 0.4s;
+      }
+      .fb-top .progress-fill {
+        background: var(--fb);
+      }
+
+      .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .avatar.big {
+        width: 40px;
+        height: 40px;
+      }
+
+      .messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px 12px 6px;
+        background: #fff;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        margin: 6px 0;
+        align-items: flex-end;
+      }
+      .row.me {
+        justify-content: flex-end;
+      }
+      .bubble {
+        max-width: 75%;
+        padding: 9px 13px;
+        border-radius: 18px;
+        line-height: 1.38;
+        font-size: 15px;
+        animation: pop 0.22s ease-out;
+        word-wrap: break-word;
+      }
+      .row.friend .bubble {
+        background: #eceef2;
+        border-bottom-left-radius: 5px;
+      }
+      .row.me .bubble {
+        background: var(--blue);
+        color: #fff;
+        border-bottom-right-radius: 5px;
+      }
+      .typing {
+        display: flex;
+        gap: 4px;
+        padding: 13px 14px;
+      }
+      .typing span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #8a8d91;
+        animation: blink 1.1s infinite;
+      }
+      .typing span:nth-child(2) {
+        animation-delay: 0.18s;
+      }
+      .typing span:nth-child(3) {
+        animation-delay: 0.36s;
+      }
+      @keyframes blink {
+        0%,
+        60%,
+        100% {
+          opacity: 0.3;
+          transform: translateY(0);
+        }
+        30% {
+          opacity: 1;
+          transform: translateY(-3px);
+        }
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: translateY(6px) scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .coach {
+        text-align: center;
+        font-size: 12.5px;
+        margin: 8px auto 10px;
+        padding: 6px 12px;
+        border-radius: 12px;
+        max-width: 92%;
+        animation: pop 0.25s;
+      }
+      .coach.good {
+        background: #e1f5ea;
+        color: #13663c;
+      }
+      .coach.ok {
+        background: #fff3d6;
+        color: #8a5a00;
+      }
+      .coach.bad {
+        background: #fde4e4;
+        color: #a12525;
+      }
+      .note {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        margin: 10px 0;
+      }
+
+      .tray {
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 12px 14px;
+        border-top: 1px solid var(--line);
+        background: #f7f8fa;
+        max-height: 58%;
+        overflow-y: auto;
+      }
+      .tray.open {
+        display: flex;
+      }
+      .tray-hint {
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .option {
+        text-align: left;
+        padding: 10px 14px;
+        border-radius: 18px;
+        border: 1.5px solid var(--blue);
+        background: #fff;
+        color: #0a58d6;
+        font-size: 14.5px;
+        line-height: 1.35;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .option:hover,
+      .option:focus-visible {
+        background: var(--blue);
+        color: #fff;
+        outline: none;
+      }
+      .fb-tray .option {
+        border-color: var(--fb);
+        color: #0f5bd0;
+        border-radius: 14px;
+      }
+      .fb-tray .option:hover,
+      .fb-tray .option:focus-visible {
+        background: var(--fb);
+        color: #fff;
+      }
+
+      .fb-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+        background: #fff;
+      }
+      .fb-logo {
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--fb);
+        letter-spacing: -1px;
+      }
+      .fb-icons {
+        display: flex;
+        gap: 10px;
+        font-size: 18px;
+      }
+      .fb-scroll {
+        flex: 1;
+        overflow-y: auto;
+        background: #f0f2f5;
+      }
+      .card {
+        background: #fff;
+        margin-bottom: 8px;
+      }
+      .post-head {
+        display: flex;
+        gap: 10px;
+        padding: 12px 14px;
+        align-items: center;
+      }
+      .post-head b {
+        display: block;
+        font-size: 15px;
+      }
+      .post-head small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .post-text {
+        padding: 0 14px 12px;
+        font-size: 15px;
+        line-height: 1.4;
+      }
+      .post-art {
+        height: 200px;
+        display: grid;
+        place-items: center;
+        font-size: 92px;
+        background: linear-gradient(
+          135deg,
+          #ffd6a5,
+          #fdffb6,
+          #caffbf,
+          #9bf6ff,
+          #bdb2ff
+        );
+      }
+      .post-stats {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 14px;
+        color: var(--muted);
+        font-size: 13px;
+        border-bottom: 1px solid var(--line);
+      }
+      .post-actions {
+        display: flex;
+        justify-content: space-around;
+        padding: 8px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .comments {
+        background: #fff;
+        padding: 10px 12px 14px;
+      }
+      .comment {
+        display: flex;
+        gap: 8px;
+        margin: 10px 0;
+        animation: pop 0.25s;
+      }
+      .comment-body {
+        max-width: calc(100% - 44px);
+      }
+      .comment-bubble {
+        background: #f0f2f5;
+        border-radius: 16px;
+        padding: 8px 12px;
+      }
+      .comment-bubble strong {
+        display: block;
+        font-size: 13px;
+      }
+      .comment-bubble p {
+        font-size: 14.5px;
+        line-height: 1.35;
+        word-wrap: break-word;
+      }
+      .comment.mine .comment-bubble {
+        background: #e7f0ff;
+      }
+      .comment-meta {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 3px 0 0 10px;
+        font-weight: 600;
+      }
+
+      #screen-result {
+        overflow-y: auto;
+        padding: 28px 18px 24px;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(180deg, #f2f6ff, #fff 40%);
+      }
+      .ring {
+        --pct: 0;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: conic-gradient(
+          var(--blue) calc(var(--pct) * 1%),
+          #e4e6eb 0
+        );
+        display: grid;
+        place-items: center;
+        margin: 8px auto 14px;
+        flex-shrink: 0;
+      }
+      .ring-in {
+        width: 128px;
+        height: 128px;
+        border-radius: 50%;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .ring-in b {
+        font-size: 36px;
+        line-height: 1;
+      }
+      .ring-in span {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .rank-emoji {
+        font-size: 44px;
+      }
+      .rank-title {
+        font-size: 24px;
+        font-weight: 800;
+        margin-top: 2px;
+      }
+      .rank-msg {
+        color: var(--muted);
+        margin: 6px 0 18px;
+        max-width: 320px;
+        line-height: 1.4;
+      }
+      .review {
+        width: 100%;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .review h3 {
+        font-size: 15px;
+        margin-bottom: 2px;
+      }
+      .item {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 11px 13px;
+        background: #fff;
+      }
+      .item-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .item-top .pts.good {
+        color: var(--good);
+      }
+      .item-top .pts.ok {
+        color: var(--ok);
+      }
+      .item-top .pts.bad {
+        color: var(--bad);
+      }
+      .item p {
+        font-size: 13.5px;
+        line-height: 1.4;
+        margin-top: 5px;
+        color: #3b3d41;
+      }
+      .item .better {
+        color: var(--good);
+      }
+      .item .tip {
+        color: var(--muted);
+        font-style: italic;
+      }
+      .again {
+        background: var(--blue);
+        color: #fff;
+        border: none;
+        border-radius: 14px;
+        padding: 13px 30px;
+        font-weight: 700;
+        font-size: 16px;
+        flex-shrink: 0;
+      }
+
+      /* NU-Gen branding */
+      .nugen-chip {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        background: #fff;
+        color: #1f3a93;
+        font-weight: 800;
+        font-size: 15px;
+        border-radius: 999px;
+        padding: 4px 12px 4px 6px;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      }
+      .nugen-chip .mark {
+        background: #1f3a93;
+        color: #f2b632;
+        border-radius: 8px 8px 8px 2px;
+        padding: 1px 7px;
+        margin-right: 3px;
+      }
+      #screen-start {
+        position: relative;
+      }
+      .home-link {
+        color: rgba(255, 255, 255, 0.92);
+        font-size: 14px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .after-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin: 4px 16px 20px;
+      }
+      .after-links a {
+        color: var(--fb);
+        font-weight: 700;
+        font-size: 14px;
+        text-decoration: none;
+        border: 2px solid var(--fb);
+        border-radius: 999px;
+        padding: 8px 16px;
+      }
+      .after-links a:hover {
+        background: var(--fb);
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="phone">
+      <section id="screen-start" class="screen active">
+        <a class="nugen-chip" href="../../index.html#learn" aria-label="Back to NU-Gen"><span class="mark">NU</span>-Gen</a>
+        <div class="logo">💬</div>
+        <h1 id="game-title">Online Etiquette Challenge</h1>
+        <p id="game-subtitle">
+          Choose the respectful reply in everyday online situations.
+        </p>
+        <input
+          id="player-name"
+          class="field"
+          type="text"
+          maxlength="20"
+          placeholder="Your name (optional)"
+          autocomplete="off"
+        />
+        <button id="start-btn" class="primary" disabled>Start Chatting</button>
+        <div id="load-error" class="error"></div>
+        <a class="home-link" href="../../index.html#learn">Back to NU-Gen</a>
+      </section>
+
+      <section id="screen-chat" class="screen">
+        <header class="chat-top">
+          <span class="back">‹</span>
+          <div id="chat-avatar"></div>
+          <div class="who">
+            <b id="chat-name"></b><small id="chat-status"></small>
+          </div>
+          <div class="progress"><div class="progress-fill"></div></div>
+        </header>
+        <div id="messages" class="messages"></div>
+        <div id="chat-tray" class="tray"></div>
+      </section>
+
+      <section id="screen-fb" class="screen">
+        <header class="fb-top">
+          <span class="fb-logo">facebook</span>
+          <span class="fb-icons">🔍 💬</span>
+          <div class="progress"><div class="progress-fill"></div></div>
+        </header>
+        <div id="fb-scroll" class="fb-scroll">
+          <article class="card">
+            <div class="post-head">
+              <div id="post-avatar"></div>
+              <div>
+                <b id="post-author"></b><small id="post-time"></small> · 🌎
+              </div>
+            </div>
+            <p id="post-text" class="post-text"></p>
+            <div id="post-art" class="post-art"></div>
+            <div class="post-stats">
+              <span id="post-reactions"></span><span id="comment-count"></span>
+            </div>
+            <div class="post-actions">
+              <span>👍 Like</span><span>💬 Comment</span><span>↪ Share</span>
+            </div>
+          </article>
+          <div id="comments" class="comments"></div>
+        </div>
+        <div id="fb-tray" class="tray fb-tray"></div>
+      </section>
+
+      <section id="screen-result" class="screen">
+        <div class="ring" id="ring">
+          <div class="ring-in">
+            <b id="score-pct">0%</b><span id="score-raw"></span>
+          </div>
+        </div>
+        <div class="rank-emoji" id="rank-emoji"></div>
+        <div class="rank-title" id="rank-title"></div>
+        <p class="rank-msg" id="rank-msg"></p>
+        <div class="review">
+          <h3>Your replies</h3>
+          <div id="review-list" class="review"></div>
+        </div>
+        <button id="again-btn" class="again">Play Again</button>
+        <div class="after-links">
+          <a href="../../Lessons/digital-etiquette.html">Read: Digital Etiquette</a>
+          <a href="../../index.html#learn">Back to NU-Gen</a>
+        </div>
+      </section>
+    </main>
+    <script src="db-fallback.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>
