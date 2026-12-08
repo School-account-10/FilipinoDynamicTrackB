@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A game about spotting AI-generated images.">
+<title>AI or Real? | NU-Gen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-in">
+  <a class="logo" href="../../index.html#learn" aria-label="Back to NU-Gen"><span class="logo-mark">NU</span><span class="logo-gen">-Gen</span></a>
+  <span class="nav-tag">AI or Real? Image Challenge</span>
+  <a class="nav-back" href="../../index.html#learn">&larr; Back to NU-Gen</a>
+</div></nav>
+
+<main>
+<section id="intro" class="hero"><div class="wrap hero-grid">
+  <div>
+    <h1>Can you tell which image is AI-generated?</h1>
+    <p class="lead">Each round shows two images. One is a real photograph and the other was made with AI. Look closely, pick the AI image, then see how you did.</p>
+    <div class="chips"><span class="chip">10 rounds</span><span class="chip">10 points each</span><span class="chip">Zoom in on every image</span></div>
+    <button id="start" class="btn btn-gold" type="button">Start the challenge</button>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="mock-bar"><i></i><i></i><i></i><span>Round 1 of 10</span></div>
+    <div class="mock-body">
+      <div><img src="images/burger_ai.jpg" alt=""></div>
+      <div><img src="images/burger_real.jpg" alt=""></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="game" class="play" hidden><div class="wrap">
+  <div class="topline">
+    <div class="progress">
+      <span id="num" class="prog-label">Round 1 of 10</span>
+      <div class="track"><div id="fill" class="fill"></div></div>
+    </div>
+    <div class="score"><span id="score">0</span> pts</div>
+  </div>
+  <p id="topic" class="topic">Topic</p>
+  <h2 class="h-sec">Which image is AI-generated?</h2>
+
+  <div class="pair">
+    <article class="card" data-side="a">
+      <div class="shot">
+        <img alt="">
+        <span class="tag" hidden></span>
+        <button class="inspect" type="button" aria-label="Inspect image A at full size"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg>Inspect</button>
+      </div>
+      <div class="cfoot"><span class="slot">Image A</span><button class="btn btn-nu pick" type="button">This is AI</button></div>
+    </article>
+    <article class="card" data-side="b">
+      <div class="shot">
+        <img alt="">
+        <span class="tag" hidden></span>
+        <button class="inspect" type="button" aria-label="Inspect image B at full size"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg>Inspect</button>
+      </div>
+      <div class="cfoot"><span class="slot">Image B</span><button class="btn btn-nu pick" type="button">This is AI</button></div>
+    </article>
+  </div>
+
+  <p id="hint" class="hint">Tap an image or press Inspect to zoom in before you choose.</p>
+  <div id="fb" class="fb" aria-live="polite" hidden>
+    <h3 id="fb-title"></h3>
+    <p id="fb-tip"></p>
+    <p class="src">AI images are from StockCake (stockcake.com). Real photos are from Pexels (pexels.com).</p>
+    <button id="next" class="btn btn-nu" type="button">Next round</button>
+  </div>
+</div></section>
+
+<section id="results" class="res" hidden><div class="wrap">
+  <h1 id="res-head">Challenge complete</h1>
+  <p class="big"><span id="final">0</span><span class="of"> / 100 points</span></p>
+  <p id="res-count" class="lead"></p>
+  <p class="lead">AI images keep getting better, so no single clue always works. Look at small details, check where an image came from, and think before you share it.</p>
+  <div class="res-actions">
+    <button id="again" class="btn btn-gold" type="button">Play again</button>
+    <a class="btn btn-nu" href="../../Lessons/responsible-ai.html">Read: Responsible AI</a>
+    <a class="btn btn-nu" href="../../Lessons/information-literacy.html">Read: Information Literacy</a>
+    <a class="btn btn-nu" href="../../index.html#learn">Back to NU-Gen</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot-note"><div class="wrap">Images: AI-generated images from StockCake (stockcake.com), real photographs from Pexels (pexels.com).</div></footer>
+
+<dialog id="viewer" class="viewer" aria-label="Image viewer">
+  <div class="v-bar">
+    <span id="v-title" class="v-title"></span>
+    <div class="v-tools">
+      <button type="button" data-z="out" aria-label="Zoom out">&minus;</button>
+      <span id="v-pct" class="v-pct">100%</span>
+      <button type="button" data-z="in" aria-label="Zoom in">+</button>
+      <button type="button" data-z="fit">Fit</button>
+      <button type="button" id="v-close" class="close">Close</button>
+    </div>
+  </div>
+  <div id="stage" class="stage" tabindex="0" aria-label="Zoomable image"><img id="v-img" alt="" draggable="false"></div>
+  <p class="v-hint">Scroll or pinch to zoom, drag to move around, double-click to zoom in or out. Keys: + / - / 0 and arrows.</p>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
